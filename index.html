@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrator Panel Exambro — SMPN 266 Jakarta</title>
+
+  <!-- Favicon Resmi SMPN 266 Jakarta -->
+  <link rel="icon" type="image/png" href="https://cdn.bimasoft.web.id/2026/logourl-1788595946873.png" />
+  <link rel="shortcut icon" type="image/png" href="https://cdn.bimasoft.web.id/2026/logourl-1788595946873.png" />
+  <link rel="apple-touch-icon" href="https://cdn.bimasoft.web.id/2026/logourl-1788595946873.png" />
+
+  <!-- Google Fonts: Inter untuk tampilan tipografi modern & presisi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#050914',
+              900: '#091020',
+              850: '#0e172a',
+              800: '#152038',
+            },
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(16px) scale(0.98)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Latar belakang midnight navy dengan pencahayaan radial & grid teknis halus */
+    body {
+      background-color: #050914;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(37, 99, 235, 0.18) 0%, rgba(14, 23, 42, 0) 56%),
+        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.09) 0%, transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Efek kilau halus saat tombol kelas diarahkan kursor */
+    .btn-admin {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  background-color 0.2s ease;
+    }
+
+    .btn-admin::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.24),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-admin:hover::after {
+      left: 140%;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 font-sans antialiased flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-blue-500 selection:text-white overflow-x-hidden">
+
+  <!-- Status Bar Atas: Indikator Console Proktor & Waktu Server WIB -->
+  <header class="w-full max-w-xl mb-4 flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-navy-850/75 border border-slate-800/80 backdrop-blur-md text-xs text-slate-400 animate-fade-in-up">
+    <div class="flex items-center gap-2">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+      </span>
+      <span class="font-medium text-slate-200">Proktor &amp; Admin Console</span>
+    </div>
+    <div id="liveClock" class="font-mono text-slate-300 tracking-tight" aria-live="polite">
+      Memuat waktu...
+    </div>
+  </header>
+
+  <!-- Kartu Utama Administrator Panel Exambro SMPN 266 Jakarta -->
+  <main class="w-full max-w-xl animate-fade-in-up">
+    <section
+      aria-label="Administrator Panel Exambro SMPN 266 Jakarta"
+      class="relative rounded-3xl bg-navy-850/90 border border-slate-700/50 backdrop-blur-xl shadow-[0_24px_64px_-12px_rgba(0,0,0,0.85),0_0_0_1px_rgba(59,130,246,0.1)] px-6 py-9 sm:px-10 sm:py-11 text-center"
+    >
+      <!-- Aksen garis cahaya tipis di tepi atas kartu -->
+      <div class="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/60 to-transparent rounded-full"></div>
+
+      <!-- 1. Wadah Logo Sekolah -->
+      <div class="flex justify-center mb-6">
+        <a
+          href=""
+          title="Portal Utama Asesmen SMPN 266 Jakarta"
+          class="group relative inline-flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-navy-800/90 border border-slate-600/40 shadow-inner transition-all duration-300 hover:border-sky-400/50 hover:shadow-[0_0_30px_-5px_rgba(56,189,248,0.35)] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sky-400"
+        >https://smpn266jakarta.github.io/exambro-cbt/
+          <img
+            src="https://cdn.bimasoft.web.id/2026/logourl-1788595946873.png"
+            alt="Logo SMPN 266 Jakarta"
+            class="w-22 h-22 sm:w-24 sm:h-24 object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-105"
+            onerror="this.onerror=null; this.src='https://placehold.co/120x120/152038/38bdf8?text=SMAN+45';"
+          />
+        </a>
+      </div>
+
+      <!-- 2. Lima (5) Baris Tulisan Sesuai Desain Referensi -->
+      <div class="space-y-1.5 mb-8">
+        <!-- Baris 1 -->
+        <h1 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-white uppercase leading-tight">
+          SMPN 266 Jakarta
+        </h1>
+
+        <!-- Baris 2 -->
+        <p class="text-base sm:text-lg font-medium text-sky-400 tracking-normal pb-1.5">
+          Computer Based Test (CBT)
+        </p>
+
+        <!-- Baris 3 -->
+        <p class="text-sm sm:text-[17px] font-extrabold text-white uppercase tracking-wide">
+          ADMINISTRATOR PANEL EXAMBRO
+        </p>
+
+        <!-- Baris 4 -->
+        <p class="text-xs sm:text-sm font-semibold text-slate-100 tracking-normal pb-2">
+          Aplikasi Pengelolaan Ujian &amp; Monitoring Peserta
+        </p>
+
+        <!-- Baris 5 -->
+        <p class="text-xs sm:text-sm font-medium text-orange-400 tracking-normal">
+          Pilihlah Akun Admin Panel sesuai kelas Anda
+        </p>
+      </div>
+
+      <!-- 3. Tiga (3) Tombol Akses Admin Panel Kelas -->
+      <nav aria-label="Pilih Akun Admin Panel Kelas" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
+        <!-- Tombol KELAS VII -->
+        <a
+          href="https://smpn266jakarta.github.io/admin-cbt-vii/"
+          data-kelas="KELAS VII"
+          class="btn-admin admin-link inline-flex items-center justify-center w-full min-h-[50px] px-4 py-3 rounded-xl bg-gradient-to-b from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-600 active:scale-[0.98] text-white font-bold text-sm sm:text-[15px] tracking-wider uppercase border-t border-blue-300/40 shadow-[0_6px_20px_-4px_rgba(37,99,235,0.65)] hover:shadow-[0_10px_26px_-4px_rgba(59,130,246,0.85)] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2 focus:ring-offset-navy-850"
+        >
+          KELAS VII
+        </a>
+
+        <!-- Tombol KELAS VIII -->
+        <a
+          href="https://smpn266jakarta.github.io/admin-cbt-viii/"
+          data-kelas="KELAS VIII"
+          class="btn-admin admin-link inline-flex items-center justify-center w-full min-h-[50px] px-4 py-3 rounded-xl bg-gradient-to-b from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-600 active:scale-[0.98] text-white font-bold text-sm sm:text-[15px] tracking-wider uppercase border-t border-blue-300/40 shadow-[0_6px_20px_-4px_rgba(37,99,235,0.65)] hover:shadow-[0_10px_26px_-4px_rgba(59,130,246,0.85)] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2 focus:ring-offset-navy-850"
+        >
+          ADMIN VIII
+        </a>
+
+        <!-- Tombol KELAS IX -->
+        <a
+          href="https://smpn266jakarta.github.io/admin-cbt-ix/"
+          data-kelas="KELAS IX"
+          class="btn-admin admin-link inline-flex items-center justify-center w-full min-h-[50px] px-4 py-3 rounded-xl bg-gradient-to-b from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-600 active:scale-[0.98] text-white font-bold text-sm sm:text-[15px] tracking-wider uppercase border-t border-blue-300/40 shadow-[0_6px_20px_-4px_rgba(37,99,235,0.65)] hover:shadow-[0_10px_26px_-4px_rgba(59,130,246,0.85)] hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-sky-300 focus:ring-offset-2 focus:ring-offset-navy-850"
+        >
+          KELAS IX
+        </a>
+      </nav>
+
+      <!-- Footer Kartu: Akses Cepat Portal Siswa & Informasi Proktor -->
+      <div class="mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-400">
+        <a
+          href="https://asesmen.sman45jkt.sch.id"
+          class="inline-flex items-center gap-1.5 text-slate-400 hover:text-sky-400 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          <span>Portal Utama Asesmen</span>
+        </a>
+
+        <button
+          type="button"
+          id="btnProctorInfo"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-sky-400 hover:text-sky-300 border border-slate-700/60 transition-colors cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Info Akses Proktor</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Informasi Akses Proktor / Admin (Pengganti alert bawaan browser) -->
+  <div
+    id="proctorModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="proctorModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-navy-850 border border-slate-700/70 p-6 shadow-2xl text-left">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="proctorModalTitle" class="text-base font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          Panduan Akses Admin Panel Exambro
+        </h2>
+        <button
+          type="button"
+          id="btnCloseModal"
+          aria-label="Tutup informasi"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+        <li class="flex items-start gap-2.5">
+          <span class="text-sky-400 font-bold">1.</span>
+          <span>Pilih panel kelas (<strong class="text-white">KELAS VII</strong>, <strong class="text-white">KELAS VII</strong>, atau <strong class="text-white">KELAS IX</strong>) sesuai jadwal ruang ujian yang Anda kelola.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-sky-400 font-bold">2.</span>
+          <span>Anda dapat menggunakan pintasan keyboard angka <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-[11px]">1</kbd>, <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-[11px]">2</kbd>, atau <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-600 text-[11px]">3</kbd> untuk membuka panel kelas dengan cepat.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-sky-400 font-bold">3.</span>
+          <span>Pastikan akun Proktor/Admin selalu dalam kondisi <em>logout</em> setelah sesi ujian berakhir demi keamanan data asesmen.</span>
+        </li>
+      </ul>
+      <button
+        type="button"
+        id="btnAckModal"
+        class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors cursor-pointer"
+      >
+        Mengerti
+      </button>
+    </div>
+  </div>
+
+  <!-- Overlay Transisi Halus Saat Membuka Admin Panel Kelas -->
+  <div
+    id="redirectOverlay"
+    aria-live="assertive"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md"
+  >
+    <div class="w-full max-w-sm rounded-2xl bg-navy-850 border border-blue-500/40 p-6 text-center shadow-2xl">
+      <div class="w-11 h-11 mx-auto mb-4 rounded-full border-4 border-blue-500/30 border-t-blue-400 animate-spin"></div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">Mengautentikasi Console</p>
+      <h3 id="redirectTitle" class="text-lg font-bold text-white mb-1">Membuka Admin KELAS VII</h3>
+      <p id="redirectUrlText" class="text-xs text-slate-400 truncate mb-5">https://smpn266jakarta.github.io/admin-cbt-vii/</p>
+      <button
+        type="button"
+        id="btnCancelRedirect"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700 transition-colors cursor-pointer"
+      >
+        Batalkan
+      </button>
+    </div>
+  </div>
+
+  <!-- Logika Interaktif JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Jam Digital Real-Time Waktu Indonesia Barat (WIB / Asia/Jakarta)
+      const clockEl = document.getElementById('liveClock');
+      function updateJakartaClock() {
+        try {
+          const now = new Date();
+          const formatter = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          });
+          clockEl.textContent = `${formatter.format(now)} WIB`;
+        } catch (err) {
+          clockEl.textContent = 'WIB • SMPN 266 Jakarta';
+        }
+      }
+      updateJakartaClock();
+      setInterval(updateJakartaClock, 1000);
+
+      // 2. Kontrol Modal Informasi Proktor
+      const proctorModal = document.getElementById('proctorModal');
+      const btnProctorInfo = document.getElementById('btnProctorInfo');
+      const btnCloseModal = document.getElementById('btnCloseModal');
+      const btnAckModal = document.getElementById('btnAckModal');
+
+      const openModal = () => {
+        proctorModal.classList.remove('hidden');
+        proctorModal.classList.add('flex');
+      };
+      const closeModal = () => {
+        proctorModal.classList.add('hidden');
+        proctorModal.classList.remove('flex');
+      };
+
+      btnProctorInfo.addEventListener('click', openModal);
+      btnCloseModal.addEventListener('click', closeModal);
+      btnAckModal.addEventListener('click', closeModal);
+      proctorModal.addEventListener('click', (e) => {
+        if (e.target === proctorModal) closeModal();
+      });
+
+      // 3. Feedback Transisi Saat Tombol Admin Kelas Diklik
+      const redirectOverlay = document.getElementById('redirectOverlay');
+      const redirectTitle = document.getElementById('redirectTitle');
+      const redirectUrlText = document.getElementById('redirectUrlText');
+      const btnCancelRedirect = document.getElementById('btnCancelRedirect');
+      const adminLinks = document.querySelectorAll('.admin-link');
+      let redirectTimer = null;
+
+      function triggerAdminNavigation(linkEl) {
+        const targetUrl = linkEl.getAttribute('href');
+        const kelasLabel = linkEl.getAttribute('data-kelas') || 'Admin Panel';
+
+        redirectTitle.textContent = `Membuka Admin ${kelasLabel}`;
+        redirectUrlText.textContent = targetUrl;
+        redirectOverlay.classList.remove('hidden');
+        redirectOverlay.classList.add('flex');
+
+        clearTimeout(redirectTimer);
+        redirectTimer = setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 650);
+      }
+
+      adminLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          // Tetap izinkan Ctrl+Click / Cmd+Click membuka di tab baru
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          triggerAdminNavigation(link);
+        });
+      });
+
+      btnCancelRedirect.addEventListener('click', () => {
+        clearTimeout(redirectTimer);
+        redirectOverlay.classList.add('hidden');
+        redirectOverlay.classList.remove('flex');
+      });
+
+      // 4. Pintasan Keyboard (1 = Kelas X, 2 = Kelas XI, 3 = Kelas XII, Esc = Tutup Dialog)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          btnCancelRedirect.click();
+          return;
+        }
+        if (proctorModal.classList.contains('flex') || redirectOverlay.classList.contains('flex')) return;
+
+        if (e.key === '1' && adminLinks[0]) triggerAdminNavigation(adminLinks[0]);
+        if (e.key === '2' && adminLinks[1]) triggerAdminNavigation(adminLinks[1]);
+        if (e.key === '3' && adminLinks[2]) triggerAdminNavigation(adminLinks[2]);
+      });
+    });
+  </script>
+</body>
+</html>
